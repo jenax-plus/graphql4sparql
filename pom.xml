@@ -5,7 +5,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.aksw.graphql4sparql</groupId>
 	<artifactId>graphql4sparql-parent</artifactId>
-	<version>0.7.2-SNAPSHOT</version>
+	<version>0.7.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>GraphQl4Sparql - Parent</name>
 	<description>GraphQl4Sparql - GraphQL to SPARQL rewrite engine and schema generator. Based on Apache Jena.</description>
