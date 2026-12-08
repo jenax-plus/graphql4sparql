@@ -141,9 +141,11 @@ public class GraphOverRdfObject
 
     @Override
     protected ExtendedIterator<Triple> graphBaseFind(Triple triplePattern) {
-        Node ms = triplePattern.getMatchSubject();
-        Node mp = triplePattern.getMatchPredicate();
-        Node mo = triplePattern.getMatchObject();
+        // Note: Triple.getMatch{Subject,Predicate,Object}() are deprecated for
+        // removal; the plain accessors are identical (Jena >= 4).
+        Node ms = triplePattern.getSubject();
+        Node mp = triplePattern.getPredicate();
+        Node mo = triplePattern.getObject();
 
         Iter<Triple> it = null;
         if (ms instanceof Node_RdfObject so) {
