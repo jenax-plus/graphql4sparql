@@ -1,4 +1,4 @@
-BASE = apache-jena-fuseki-6.3.0
+BASE = apache-jena-fuseki-6.0.0
 
 # ----------------------------------------------------------------------
 # Variables
