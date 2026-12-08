@@ -2,7 +2,6 @@ package org.aksw.graphql4sparql.fuseki.mod.graphql;
 
 import java.io.IOException;
 
-import org.aksw.graphql4sparql.util.StreamManagerUtils;
 import org.apache.jena.atlas.web.TypedInputStream;
 import org.apache.jena.riot.system.streammgr.StreamManager;
 
@@ -19,9 +18,7 @@ public class ResourceSourceFromStreamManager
     @Override
     public TypedInputStream open() throws IOException {
         StreamManager streamMgr = StreamManager.get();
-        // Via StreamManagerUtils for Jena 6.x version compatibility: open() was removed in
-        // favor of openEx()/openOrNull(), so we call the primitives stable across both.
-        TypedInputStream base = StreamManagerUtils.open(streamMgr, resourceName);
+        TypedInputStream base = streamMgr.open(resourceName);
 
         // Override the content type if set here
         TypedInputStream result = contentType == null
