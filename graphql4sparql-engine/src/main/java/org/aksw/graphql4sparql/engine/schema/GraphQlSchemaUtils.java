@@ -9,6 +9,7 @@ import java.util.List;
 
 import org.aksw.graphql4sparql.engine.rewrite.TransformHarmonizeTentris;
 import org.aksw.graphql4sparql.util.GraphQlUtils;
+import org.aksw.graphql4sparql.util.StreamManagerUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.jena.riot.system.streammgr.StreamManager;
 
@@ -131,7 +132,10 @@ public class GraphQlSchemaUtils {
 
     public static String toStringUtf8(StreamManager streamMgr, String resourceName) throws IOException {
         String result;
-        try (InputStream in = streamMgr.open(resourceName)) {
+        // Via StreamManagerUtils for Jena 6.x version compatibility: open() was removed in
+        // favor of openEx()/openOrNull(), so we call the primitives stable across both. Null
+        // means not-found, translated to NoSuchFileException below.
+        try (InputStream in = StreamManagerUtils.open(streamMgr, resourceName)) {
             if (in == null) {
                 throw new NoSuchFileException("Resource not found: " + resourceName);
             }
