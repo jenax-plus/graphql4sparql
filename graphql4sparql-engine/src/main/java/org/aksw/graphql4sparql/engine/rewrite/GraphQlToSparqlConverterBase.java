@@ -81,7 +81,6 @@ import graphql.language.NodeVisitorStub;
 import graphql.language.OperationDefinition;
 import graphql.language.Selection;
 import graphql.language.SelectionSet;
-import graphql.language.Value;
 import graphql.util.TraversalControl;
 import graphql.util.TraverserContext;
 
@@ -313,10 +312,13 @@ public abstract class GraphQlToSparqlConverterBase<K>
                 for (Var v : whenExprVars) {
                     String argName = v.getName();
 
-                    // Argument may be null if not provided.
+                    // Argument may be missing, or its value may have no Jena representation
+                    // (e.g. an explicit GraphQL null - issue #1). In both cases the variable
+                    // stays unbound instead of causing a NullPointerException.
                     Argument arg = arguments.stream().filter(a -> a.getName().equals(argName)).findFirst().orElse(null);
-                    if (arg != null) {
-                        org.apache.jena.graph.Node n = GraphQlUtils.toNodeValue(arg.getValue()).asNode();
+                    NodeValue argNv = arg == null ? null : GraphQlUtils.toNodeValue(arg.getValue());
+                    if (argNv != null) {
+                        org.apache.jena.graph.Node n = argNv.asNode();
                         bb.add(v, n);
                         argMap.put(v, n);
                     }
@@ -364,10 +366,12 @@ public abstract class GraphQlToSparqlConverterBase<K>
                         arg = arguments.stream().filter(a -> a.getName().equals(varName)).findFirst().orElse(null);
                     }
 
-                    if (arg != null) {
-                        Value value = arg.getValue();
-                        org.apache.jena.graph.Node n = GraphQlUtils.toNodeValue(value).asNode();
-                        varMap.put(v, n);
+                    // As above (issue #1): a missing argument or one whose value has no Jena
+                    // representation (e.g. an explicit GraphQL null) is treated like an unbound
+                    // variable and gets a fresh filter variable.
+                    NodeValue argNv = arg == null ? null : GraphQlUtils.toNodeValue(arg.getValue());
+                    if (argNv != null) {
+                        varMap.put(v, argNv.asNode());
                     } else {
                         varMap.put(v, Var.alloc(stateId + "_" + v.getVarName()));
                     }
