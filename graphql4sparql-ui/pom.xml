@@ -27,7 +27,6 @@
 			<plugin>
 				<groupId>com.github.eirslett</groupId>
 				<artifactId>frontend-maven-plugin</artifactId>
-				<version>2.0.2</version>
 				<executions>
 					<execution>
 						<id>install-node-and-yarn</id>
@@ -35,8 +34,8 @@
 							<goal>install-node-and-yarn</goal>
 						</goals>
 						<configuration>
-							<nodeVersion>v18.17.1</nodeVersion>
-							<yarnVersion>v1.22.19</yarnVersion>
+							<nodeVersion>${frontend-maven-plugin.nodeVersion}</nodeVersion>
+							<yarnVersion>${frontend-maven-plugin.yarnVersion}</yarnVersion>
 							<workingDirectory>frontend</workingDirectory>
 						</configuration>
 					</execution>
@@ -69,7 +68,6 @@
 			<!-- Maven Resources Plugin -->
 			<plugin>
 				<artifactId>maven-resources-plugin</artifactId>
-				<version>3.5.0</version>
 				<executions>
 					<execution>
 						<id>copy-resources</id>
