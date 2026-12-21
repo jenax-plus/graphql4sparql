@@ -27,7 +27,7 @@
 			<plugin>
 				<groupId>com.github.eirslett</groupId>
 				<artifactId>frontend-maven-plugin</artifactId>
-				<version>1.15.0</version>
+				<version>1.15.4</version>
 				<executions>
 					<execution>
 						<id>install-node-and-yarn</id>
@@ -69,7 +69,7 @@
 			<!-- Maven Resources Plugin -->
 			<plugin>
 				<artifactId>maven-resources-plugin</artifactId>
-				<version>3.2.0</version>
+				<version>3.5.0</version>
 				<executions>
 					<execution>
 						<id>copy-resources</id>
