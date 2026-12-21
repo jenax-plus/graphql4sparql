@@ -6,7 +6,7 @@
     "@codemirror/lang-json": "^6.0.1",
     "cm6-graphql": "^1.0.0",
     "codemirror": "^6.0.1",
-    "graphql": "^16.9.0"
+    "graphql": "^17.0.0"
   },
   "resolutions": {
     "@codemirror/state": "6.7.6",
