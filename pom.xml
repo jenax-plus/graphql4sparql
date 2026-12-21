@@ -48,7 +48,7 @@
 		<!-- <module>graphql4sparql-release-dummy</module> -->
 	</modules>
 	<properties>
-		<jena.version>6.3.0</jena.version>
+		<jena.version>6.4.0</jena.version>
 		<graphql.version>26.2</graphql.version>
 		<picocli.version>4.7.7</picocli.version>
 		<aksw-commons.version>0.9.13</aksw-commons.version>
@@ -62,7 +62,7 @@
 
 		<jdeb.version>1.15</jdeb.version>
 
-		<maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
 		<maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
 		<maven-release-plugin.version>3.3.1</maven-release-plugin.version>
