@@ -9,6 +9,9 @@ node_modules
 build
 node
 bin
+# The UI frontend uses Yarn (yarn.lock); ignore stray npm lock files so they
+# don't creep back in when someone runs npm install.
+package-lock.json
 
 # Package Files #
 *.jar
